@@ -1,0 +1,7 @@
+
+# Mostfa AI - fichiers sensibles
+.env
+backend/.env
+backend/.venv/
+__pycache__/
+*.pyc

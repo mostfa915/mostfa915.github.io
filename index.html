@@ -594,7 +594,90 @@
       .contact-box .btn { margin-top:20px; }
       .facts { gap:10px; }
     }
-  </style>
+
+/* ===== MOSTFA AI RECRUITMENT ASSISTANT ===== */
+
+.ai-launcher {
+  position:fixed;right:25px;bottom:25px;z-index:1000;
+  display:flex;align-items:center;gap:10px;padding:13px 19px;
+  border:1px solid rgba(102,169,255,.4);border-radius:50px;
+  background:linear-gradient(135deg,#66a9ff,#54dfd0);
+  color:#081323;font:800 13px Manrope,sans-serif;
+  cursor:pointer;box-shadow:0 8px 35px rgba(0,0,0,.35);
+  transition:.25s;
+}
+.ai-launcher:hover {transform:translateY(-4px)}
+.ai-chat {
+  position:fixed;right:25px;bottom:90px;z-index:1001;
+  width:min(390px,calc(100vw - 30px));
+  height:min(570px,calc(100vh - 120px));
+  display:none;flex-direction:column;overflow:hidden;
+  background:#101d30;border:1px solid rgba(102,169,255,.3);
+  border-radius:17px;box-shadow:0 20px 70px rgba(0,0,0,.55);
+}
+.ai-chat.open {display:flex;animation:aiAppear .25s ease}
+@keyframes aiAppear {
+  from {opacity:0;transform:translateY(12px)}
+  to {opacity:1;transform:translateY(0)}
+}
+.ai-header {
+  display:flex;align-items:center;justify-content:space-between;
+  padding:17px;background:linear-gradient(120deg,#173458,#14243b);
+  border-bottom:1px solid var(--line);
+}
+.ai-header-info {display:flex;align-items:center;gap:11px}
+.ai-avatar {
+  display:grid;place-items:center;width:39px;height:39px;
+  border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--cyan));
+  color:#081323;font-size:19px;font-weight:800;
+}
+.ai-header h3 {margin:0;font-size:13px}
+.ai-status {color:#54df9a;font-size:10px}
+.ai-close {background:transparent;border:0;color:var(--muted);font-size:23px;cursor:pointer}
+.ai-messages {
+  flex:1;overflow-y:auto;padding:17px;display:flex;
+  flex-direction:column;gap:13px;
+}
+.ai-message {
+  max-width:88%;padding:12px 14px;border-radius:12px;
+  font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.ai-message.bot {align-self:flex-start;background:#1a2b43;color:#d9e5f3;border:1px solid var(--line)}
+.ai-message.user {align-self:flex-end;background:#244d76;color:white}
+.ai-suggestions {display:flex;flex-wrap:wrap;gap:7px;padding:0 15px 13px}
+.ai-suggestion {
+  padding:7px 10px;background:rgba(102,169,255,.08);
+  border:1px solid rgba(102,169,255,.25);border-radius:20px;
+  color:#bcd8fa;font:10px Manrope,sans-serif;cursor:pointer;
+}
+.ai-suggestion:hover {background:rgba(102,169,255,.18)}
+.ai-input-area {
+  display:flex;align-items:flex-end;gap:9px;padding:13px;
+  border-top:1px solid var(--line);background:#0d1828;
+}
+.ai-input {
+  flex:1;min-width:0;resize:none;max-height:100px;
+  padding:11px 12px;border-radius:10px;border:1px solid var(--line);
+  background:#17263b;color:var(--text);font:12px Manrope,sans-serif;outline:none;
+}
+.ai-input:focus {border-color:var(--blue)}
+.ai-send {
+  width:40px;height:40px;border:0;border-radius:10px;
+  background:var(--blue);color:#081323;font-size:18px;cursor:pointer;font-weight:800;
+}
+.ai-disclaimer {
+  padding:0 13px 10px;color:#71849d;background:#0d1828;
+  text-align:center;font-size:9px;
+}
+@media(max-width:620px) {
+  .ai-launcher {right:15px;bottom:15px;padding:12px 15px}
+  .ai-chat {
+    right:10px;bottom:75px;width:calc(100vw - 20px);
+    height:min(570px,calc(100vh - 95px));
+  }
+}
+
+</style>
 </head>
 
 <body>
@@ -1096,5 +1179,161 @@
   });
 </script>
 
+
+<!-- MOSTFA AI CHATBOT -->
+<button class="ai-launcher" id="aiLauncher" type="button"
+        aria-label="Ouvrir Mostfa AI">
+  <span class="ai-launcher-icon">✦</span>
+  <span>Mostfa AI</span>
+</button>
+
+<section class="ai-chat" id="aiChat" aria-label="Assistant de recrutement" aria-hidden="true">
+  <header class="ai-header">
+    <div class="ai-header-info">
+      <div class="ai-avatar">AI</div>
+      <div>
+        <h3>Mostfa AI Assistant</h3>
+        <div class="ai-status">Assistant de recrutement</div>
+      </div>
+    </div>
+    <button class="ai-close" id="aiClose" type="button"
+            aria-label="Fermer le chatbot">×</button>
+  </header>
+
+  <div class="ai-messages" id="aiMessages" aria-live="polite">
+    <div class="ai-message bot">
+      Bonjour ! Je suis l'assistant professionnel de Mostfa WARRAD.
+
+      Je peux vous renseigner sur son parcours, ses compétences, ses projets et vous aider à évaluer la compatibilité d'une offre d'emploi avec son profil.
+
+      Que souhaitez-vous savoir ?
+    </div>
+  </div>
+
+  <div class="ai-suggestions">
+    <button class="ai-suggestion" type="button"
+            data-question="Présentez-moi le profil de Mostfa.">
+      Présenter le profil
+    </button>
+    <button class="ai-suggestion" type="button"
+            data-question="Quelles sont ses compétences techniques ?">
+      Compétences
+    </button>
+    <button class="ai-suggestion" type="button"
+            data-question="Présentez ses expériences professionnelles.">
+      Expériences
+    </button>
+    <button class="ai-suggestion" type="button"
+            data-question="Comment analyser une offre d'emploi avec son profil ?">
+      Analyser une offre
+    </button>
+  </div>
+
+  <form class="ai-input-area" id="aiForm">
+    <textarea class="ai-input" id="aiInput"
+              placeholder="Posez votre question..."
+              rows="1" maxlength="5000"
+              aria-label="Votre question"></textarea>
+    <button class="ai-send" type="submit"
+            aria-label="Envoyer le message">➤</button>
+  </form>
+
+  <div class="ai-disclaimer">
+    Assistant de présentation professionnelle · Réponses à connecter au moteur IA
+  </div>
+</section>
+<!-- END MOSTFA AI CHATBOT -->
+
+<!-- MOSTFA AI JAVASCRIPT -->
+<script>
+(() => {
+  const launcher = document.getElementById("aiLauncher");
+  const chat = document.getElementById("aiChat");
+  const closeButton = document.getElementById("aiClose");
+  const form = document.getElementById("aiForm");
+  const input = document.getElementById("aiInput");
+  const messages = document.getElementById("aiMessages");
+
+  if (!launcher || !chat || !closeButton || !form || !input || !messages) {
+    console.error("Mostfa AI : éléments HTML introuvables.");
+    return;
+  }
+
+  const API_URL = "http://127.0.0.1:8000/api/chat";
+  const sendButton = form.querySelector('button[type="submit"]');
+
+  const addMessage = (message, type) => {
+    const element = document.createElement("div");
+    element.className = "ai-message " + type;
+    element.textContent = message;
+    messages.appendChild(element);
+    messages.scrollTop = messages.scrollHeight;
+    return element;
+  };
+
+  const sendMessage = async () => {
+    const question = input.value.trim();
+    if (!question || (sendButton && sendButton.disabled)) return;
+
+    addMessage(question, "user");
+    input.value = "";
+    const loading = addMessage("Mostfa AI réfléchit...", "bot");
+
+    input.disabled = true;
+    if (sendButton) sendButton.disabled = true;
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: question })
+      });
+
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || "Erreur serveur.");
+
+      loading.textContent = data.answer || "Aucune réponse reçue.";
+    } catch (error) {
+      console.error("Mostfa AI :", error);
+      loading.textContent = "Impossible de contacter Mostfa AI. Vérifiez que le backend est démarré.";
+    } finally {
+      input.disabled = false;
+      if (sendButton) sendButton.disabled = false;
+      input.focus();
+    }
+  };
+
+  launcher.addEventListener("click", () => {
+    chat.classList.add("open");
+    chat.setAttribute("aria-hidden", "false");
+    input.focus();
+  });
+
+  closeButton.addEventListener("click", () => {
+    chat.classList.remove("open");
+    chat.setAttribute("aria-hidden", "true");
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    sendMessage();
+  });
+
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      sendMessage();
+    }
+  });
+
+  document.querySelectorAll(".ai-suggestion").forEach((button) => {
+    button.addEventListener("click", () => {
+      input.value = button.dataset.question || "";
+      sendMessage();
+    });
+  });
+})();
+</script>
+<!-- END MOSTFA AI JAVASCRIPT -->
 </body>
 </html>
